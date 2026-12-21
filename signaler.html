@@ -40,32 +40,41 @@
     <div class="form-row">
       <div class="field"><label for="r-chan">Chaîne ou station <i>*</i></label><select id="r-chan"><option value="">Chargement…</option></select><p class="err">Choisissez la chaîne ou la station concernée.</p></div>
       <div class="field"><label for="r-motif">Motif <i>*</i></label>
-        <select id="r-motif"><option value="">— Choisir —</option><option>Contenu inapproprié ou choquant</option><option>Non-respect de la charte des antennes</option><option>Désinformation</option><option>Atteinte aux droits d’auteur</option><option>Atteinte à une personne</option><option>Autre</option></select><p class="err">Choisissez un motif.</p></div>
+        <select id="r-motif">
+          <option value="">— Choisir —</option>
+          <option value="ia_non_declaree">Contenu généré par IA non déclaré</option>
+          <option value="classification">Classification / contenu inapproprié</option>
+          <option value="propos">Propos problématiques, désinformation ou atteinte</option>
+          <option value="droits_auteur">Atteinte aux droits d’auteur</option>
+          <option value="technique">Problème technique de diffusion</option>
+          <option value="autre">Autre motif</option>
+        </select>
+        <p class="err">Choisissez un motif.</p></div>
     </div>
     <div class="form-row">
       <div class="field"><label for="r-date">Date et heure du contenu</label><input id="r-date" type="text" placeholder="Ex. 20/11/2026, vers 21 h"></div>
-      <div class="field"><label for="r-link">Lien ou référence</label><input id="r-link" type="text" placeholder="Lien Zapping, titre de l’émission…"></div>
+      <div class="field"><label for="r-link">Lien ou référence</label><input id="r-link" type="text" placeholder="https://… ou titre de l’émission"></div>
     </div>
-    <div class="field"><label for="r-desc">Description <i>*</i></label><textarea id="r-desc" placeholder="Décrivez précisément ce que vous avez vu ou entendu."></textarea><p class="hint">20 caractères minimum.</p><p class="err">Décrivez le contenu en au moins 20 caractères.</p></div>
+    <div class="field"><label for="r-desc">Description <i>*</i></label><textarea id="r-desc" maxlength="2600" placeholder="Décrivez précisément ce que vous avez vu ou entendu."></textarea><p class="hint">Entre 20 et 2 600 caractères.</p><p class="err">Décrivez le contenu entre 20 et 2 600 caractères.</p></div>
     <div class="form-row">
       <div class="field"><label for="r-name">Votre nom ou pseudo</label><input id="r-name" type="text" placeholder="Facultatif"></div>
-      <div class="field"><label for="r-contact">Moyen de vous répondre</label><input id="r-contact" type="text" placeholder="E-mail, facultatif"></div>
+      <div class="field"><label for="r-contact">Moyen de vous répondre</label><input id="r-contact" type="text" placeholder="E-mail ou pseudo, facultatif"></div>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:12px">
-      <button class="btn" type="submit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16"/><path d="M22 7l-10 6L2 7"/></svg> Envoyer par e-mail</button>
+      <button class="btn" type="submit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg> Envoyer le signalement</button>
       <button class="btn btn--outline" type="button" id="r-copy">Copier le message</button>
     </div>
     <p class="notice" id="r-status" hidden role="status"></p>
   </form>
   <aside class="side-box">
     <h3>Comment ça marche</h3>
-    <p>Le formulaire prépare un e-mail adressé au CRAN, via l’adresse de Furnality. Vous le relisez avant de l’envoyer.</p>
+    <p>Votre signalement est transmis directement au registre interne du CRAN, qui vous délivre un numéro de dossier.</p>
     <ul>
       <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Indiquez la chaîne ou la station et le motif.</span></li>
       <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Donnez la date, l’heure ou un lien pour retrouver le contenu.</span></li>
       <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Le CRAN examine le signalement et peut publier une décision.</span></li>
     </ul>
-    <p style="margin-top:16px">Les règles appliquées sont dans <a href="dossiers.html" style="color:var(--blue);font-weight:700;text-decoration:underline">les dossiers du CRAN</a>.</p>
+    <p style="margin-top:16px">Les règles appliquées sont dans <a href="dossiers.html" style="color:var(--blue);font-weight:700;text-decoration:underline">les dossiers du CRAN</a>. En cas d’indisponibilité technique, un envoi par courriel reste proposé.</p>
   </aside>
 </div></section>
 </main>
@@ -92,6 +101,6 @@
     <span><b>CRAN</b> · Entité de Furnality</span>
   </div></div>
 </footer>
-<script src="https://raw.githack.com/FurnalityNetwork/Asset/main/js/cran.js?v=7"></script>
+<script src="https://raw.githack.com/FurnalityNetwork/Asset/main/js/cran.js?v=8"></script>
 </body>
 </html>
